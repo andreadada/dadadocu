@@ -6,7 +6,7 @@ title: Installation and updates
 
 ## Requirements
 
-Use a compatible Minecraft server build (Spigot, Paper or Folia) and the Java runtime required by that server. 26.3 development targets Minecraft 26.1–26.3, with real-server validation targets including Paper, Folia and Spigot 26.3 and Paper 1.19.4. A test target is not a guarantee of release certification. Check the [release notes](/structory-changelog) before choosing a build.
+Use a compatible Minecraft server build (Spigot, Paper or Folia) and the Java runtime required by that server. 26.3 includes Minecraft 26.1–26.3 adapters. Automated native server tests passed on Paper, Folia and Spigot 26.3 and Paper 1.19.4; the exact candidate JARs passed the Spigot 26.3 release preflight. This does not guarantee every possible server configuration or indicate that a stable JAR has been published. Check the [release notes](/structory-changelog) before choosing a build.
 
 Vanilla recipes need no optional item or economy plugins. Install Vault and an economy provider, CoinsEngine, CraftEngine, Nexo, Oraxen, ItemsAdder, MMOItems, EcoItems or ExecutableItems only when your configuration uses them.
 
