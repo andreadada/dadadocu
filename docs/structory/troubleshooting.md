@@ -32,7 +32,7 @@ The [BlockDisplay guide](./options/blockdisplay.md) includes a minimal JSON and 
 
 `ROTATE` and `FLOAT_ROTATE` are meant to spin a simple BlockDisplay about its **visual center**, while `ORBIT` deliberately moves it around a larger circle.
 
-If your model spins around a corner, check that your JAR contains the newest 26.2 center-pivot fix, then retest with the bundled Diamond Core. Custom multi-passenger models may need careful transformation matrices.
+If your model spins around a corner, check that your JAR contains the current display fixes, then retest with the bundled Diamond Core. Custom multi-passenger models may need careful transformation matrices.
 
 Don't blindly add `0.5` to every YAML offset: the JSON transformation can already include the centering translation.
 
@@ -73,6 +73,14 @@ See [Persistence and Backups](./persistence.md) for safe migration and recovery.
 
 The cost grows with `amount × density × active instances` and update frequency. Decrease `density`, increase `period` and `schedule-period`, and avoid overlapping long-running effects. `STRUCTURE_OUTLINE` caches its geometry, but it still emits particles when drawn.
 
+## Advanced gameplay stopped at 21 players
+
+Run `/structory license`. If the service is reachable and the server has no valid key, advanced activity pauses above 20 connected players. An outage alone does not restrict features. Existing data remains intact. See [licensing](./license.md).
+
+## A generator is not producing
+
+Check the fuel balance, configured input type, resource cost, storage capacity and instance privacy. Verify the destination key matches a defined container. Full output, missing fuel, pending recovery or restricted access can prevent new cycles. See [Generators](./generators.md).
+
 ## Build fails because Maven is using Java 8
 
 On Windows use the current `scripts/build-release.ps1`. It searches for an installed JDK 21 and selects it temporarily. If it can't find one, provide `-JavaHome21 "C:\path\to\jdk-21"`. The build requirement is separate from the runtime Java version required by your Minecraft server.
@@ -84,7 +92,7 @@ On Windows use the current `scripts/build-release.ps1`. It searches for an insta
 /structory admin fix
 /structory admin debug <instance-uuid>
 /structory performance
-/structory cluster
+/structory license
 ```
 
 Use `fix` without `apply` first so you can inspect proposed changes. For a difficult problem, test the same setup on a clean server with only Structory and the required dependencies.

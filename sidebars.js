@@ -7,6 +7,7 @@ const sidebars = {
     {
         "type": "category",
         "label": "Getting started",
+        "link": {"type":"generated-index","slug":"/structory/start","title":"Getting started","description":"Install, understand licensing and build your first structure."},
         "collapsed": false,
         "items": [
             "structory/installation",
@@ -18,6 +19,7 @@ const sidebars = {
     {
         "type": "category",
         "label": "Build and configure",
+        "link": {"type":"generated-index","slug":"/structory/build","title":"Build and configure","description":"Layouts, recipes, generators and visual options."},
         "collapsed": true,
         "items": [
             "structory/structure",
@@ -116,6 +118,7 @@ const sidebars = {
     {
         "type": "category",
         "label": "Server administration",
+        "link": {"type":"generated-index","slug":"/structory/admin","title":"Server administration","description":"Commands, configuration, backups and troubleshooting."},
         "collapsed": true,
         "items": [
             "structory/admin-gui",

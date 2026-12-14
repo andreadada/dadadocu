@@ -11,6 +11,7 @@ Most Structory commands are for administrators and require OP or the relevant pe
 
 | Command | Permission |
 |---|---|
+| `/structory preview` | `structory.cmd.preview` |
 | `/structory reload` | `structory.cmd.reload` |
 | `/structory item save <name>` | `structory.cmd.item.save` |
 | `/structory item get <name>` | `structory.cmd.item.get` |
@@ -55,15 +56,16 @@ First hold an item and run `layout item`, then select two corners of the region 
 | `/structory admin preview <key> [orientation]` | `structory.cmd.admin.visualize` | Client-side blueprint. |
 | `/structory admin debug <uuid>` | `structory.cmd.admin.visualize` | Visual debugging. |
 | `/structory performance` | `structory.cmd.admin.performance` | Scheduler diagnostics. |
-| `/structory cluster` | `structory.cmd.admin.cluster` | Cluster status and maintenance options. |
+| `/structory license` | `structory.cmd.admin.performance` | Player count and license status. |
+| `/structory recipes <instanceUUID> [search]` | `structory.cmd.recipes` | Browse discovered recipes; also requires root permission and privacy access. |
 
 The preview/debug commands also accept `stop`. Consult [Admin Tools and Editor](../admin-gui.md) for examples.
 
-## Premium commands
+## Structure-specific commands
 
 `/structory crate give <player> <crate>` issues a configured structure crate.
 
-Privacy commands are available under `/structory option privacy`, including `set` and owner-editing operations. They require the corresponding `structory.cmd.option.privacy.*` permissions.
+See [Privacy and ownership](../options/privacy.md) for live mode changes and owner transfer. Privacy commands require the relevant permission.
 
 ## Wildcards
 
