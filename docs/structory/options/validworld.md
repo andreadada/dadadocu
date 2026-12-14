@@ -1,13 +1,13 @@
 ---
 sidebar_position: 7
-title: Valid Worlds Option - Premium
+title: Valid Worlds Option
 ---
 
 # Valid Worlds Option
 
 The `validworlds` option restricts where a structure can be created.
 
-This is a premium feature.
+Access is subject to the [server licensing policy](../license.md).
 
 ## Basic example
 

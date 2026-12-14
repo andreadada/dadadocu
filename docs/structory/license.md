@@ -40,6 +40,6 @@ No one is kicked. If verification is reachable and confirms no valid entitlement
 
 When the count returns to 20 or below, a valid key is confirmed, or the service becomes unavailable, advanced features resume automatically. Missed production cycles are not replayed.
 
-:::note Offline operation
+:::note[Offline operation]
 A network outage is not an invalid license. The plugin does not block a gameplay tick waiting for verification. A fresh negative result from a reachable service can reapply the player limit after connectivity returns. The server does not send player data or a server fingerprint to the verifier.
 :::

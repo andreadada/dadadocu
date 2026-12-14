@@ -1,6 +1,6 @@
 ---
 sidebar_position: 7
-title: Vault Deposit Result - Premium
+title: Vault Deposit Result
 ---
 
 # Vault Deposit Result

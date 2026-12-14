@@ -22,7 +22,7 @@ No license is required for up to 20 simultaneous players. [See the licensing rul
 
 ## Update from 26.2 or the legacy Free edition
 
-:::caution Back up before replacing the JAR
+:::caution[Back up before replacing the JAR]
 Stop the server and back up the entire Structory data directory, your world and any external instance database. Do not run Free and the unified distribution together: both use the same plugin name.
 :::
 

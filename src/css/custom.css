@@ -1,11 +1,28 @@
-/*
- * DadaGraves documentation custom styles.
- *
- * This file is intentionally minimal. Docusaurus imports it from
- * docusaurus.config.js, so it must exist even when no custom styling is needed.
- * Add project-specific CSS below if needed.
- */
-
 :root {
-  /* Keep Docusaurus default theme values. */
+  --ifm-color-primary: #216b58;
+  --ifm-color-primary-dark: #1d604f;
+  --ifm-color-primary-darker: #1b5b4a;
+  --ifm-color-primary-darkest: #174b3e;
+  --ifm-color-primary-light: #247661;
+  --ifm-color-primary-lighter: #267b65;
+  --ifm-color-primary-lightest: #2b8b73;
+  --ifm-code-font-size: 92%;
+  --ifm-heading-font-weight: 650;
+  --ifm-navbar-shadow: 0 1px 0 var(--ifm-color-emphasis-200);
+  --ifm-menu-color-active: var(--ifm-color-primary);
 }
+[data-theme='dark'] {
+  --ifm-color-primary: #7dd8b9;
+  --ifm-color-primary-dark: #62cfa9;
+  --ifm-color-primary-darker: #55cba1;
+  --ifm-color-primary-darkest: #30b78b;
+  --ifm-color-primary-light: #98e1c9;
+  --ifm-color-primary-lighter: #a5e5d1;
+  --ifm-color-primary-lightest: #cdf2e5;
+}
+.theme-doc-markdown h1 { letter-spacing: -.035em; }
+.theme-doc-markdown h2 { letter-spacing: -.02em; }
+.theme-doc-markdown table { font-size: .94rem; }
+.theme-doc-sidebar-menu .menu__link { line-height: 1.4; }
+.theme-doc-markdown pre { border-radius: 8px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--ifm-color-primary); outline-offset: 3px; }

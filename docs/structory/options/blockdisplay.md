@@ -3,7 +3,7 @@ sidebar_position: 9
 title: Block Displays
 ---
 
-# Block Displays (Premium)
+# Block Displays
 
 Block displays let a structure show decorative blocks and custom models without placing real blocks in the world. They're useful for floating crystals, machinery, animated cores and detailed models.
 
@@ -114,6 +114,6 @@ For a symmetrical model such as a diamond, a fixed direction is simplest.
 3. Create a new instance of the structure and check for `BlockDisplay definitions loaded`, `registered ... model(s)` and `BlockDisplay spawned ... UUID=` in the console.
 4. Test breaking the structure, restarting and reloading. The model should not duplicate or leave animations behind.
 
-If you see the model but it turns around a corner, distinguish **model rotation** from `ORBIT` and verify you're using the current 26.2 build. For problems, see [Troubleshooting](../troubleshooting.md).
+If you see the model but it turns around a corner, distinguish **model rotation** from `ORBIT` and verify you're using the current Structory build. For problems, see [Troubleshooting](../troubleshooting.md).
 
 The bundled **Diamond Core Reactor** is a complete example in `structures/diamond_core_reactor.yml` and `blockdisplay/diamond_core.json`.
