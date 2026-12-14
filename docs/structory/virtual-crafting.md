@@ -5,7 +5,7 @@ title: Recipe browser and inventory crafting
 # Recipe browser and inventory crafting
 
 :::caution[Experimental]
-Virtual preview sessions, virtual crafting and auto crafting are opt-in. Keep them disabled on production servers until the release qualification explicitly promotes them. Physical crafting is the default.
+Virtual preview sessions, virtual crafting and auto crafting are opt-in. Test them on a separate server before enabling them in production. Physical crafting is the default.
 :::
 
 ## Browse recipes

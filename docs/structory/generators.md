@@ -66,7 +66,7 @@ Production respects available output space. Fuel debit is persisted before outpu
 Start with the included Copper Generator example (`generator_1.yml`). Compare the bundled BlockDisplay JSON when upgrading customized models. Deposit a supported fuel item, check production, collect output with an empty hand and restart the test server to verify restoration. Connect [structure states](./options/states.md) to production, fuel and storage signals for useful player feedback.
 
 :::caution[Production safety]
-Generator, resource and storage operations are local to one server. Keep backups. Transaction recovery and server load validation remain part of the 26.3 qualification process; do not assume power-loss atomicity.
+Generator, resource and storage operations are local to one server. Keep backups. Interrupted operations may require manual recovery. Keep consistent backups of your world and plugin data.
 :::
 
 See [storage](./options/storage.md), [persistence](./persistence.md) and [licensing](./license.md).

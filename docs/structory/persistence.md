@@ -53,7 +53,7 @@ persistence:
       password: "change-me"
 ```
 
-Create the database and account first, give them appropriate permissions and keep credentials private. You can also use `persistence.sql.jdbc_url` for an explicit JDBC connection string.
+Create the database and account first, give them appropriate permissions and keep credentials private. Use a separate database or table prefix for each Minecraft server. You can also use `persistence.sql.jdbc_url` for an explicit JDBC connection string.
 
 ## Moving from YAML to SQL
 
@@ -64,10 +64,6 @@ Create the database and account first, give them appropriate permissions and kee
 5. Check a few existing structures, then take a second backup.
 
 Automatic import happens **only when the SQL store is empty**. Don't repeatedly wipe the database to re-run an import. When reverting to YAML, restore matching data and world backups instead of blindly switching backends.
-
-## Multiple servers with MariaDB
-
-Live cross-server replication was removed in 26.3. Give every Minecraft server its own database or table prefix. Never share instance tables between concurrently running servers. Back up the existing database and each world before migrating from a 26.2 cluster. Reconcile ownership and instance data offline before starting independent servers.
 
 ## Interrupted inventory operations
 

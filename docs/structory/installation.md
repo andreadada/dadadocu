@@ -6,7 +6,7 @@ title: Installation and updates
 
 ## Requirements
 
-Use a compatible Minecraft server build (Spigot, Paper or Folia) and the Java runtime required by that server. 26.3 includes Minecraft 26.1–26.3 adapters. Automated native server tests passed on Paper, Folia and Spigot 26.3 and Paper 1.19.4; the exact candidate JARs passed the Spigot 26.3 release preflight. This does not guarantee every possible server configuration or indicate that a stable JAR has been published. Check the [release notes](/structory-changelog) before choosing a build.
+Use a compatible Minecraft server build (Spigot, Paper or Folia) and the Java runtime required by that server. 26.3 includes Minecraft 26.1–26.3 adapters. Check the [release notes](/structory-changelog) before choosing a build.
 
 Vanilla recipes need no optional item or economy plugins. Install Vault and an economy provider, CoinsEngine, CraftEngine, Nexo, Oraxen, ItemsAdder, MMOItems, EcoItems or ExecutableItems only when your configuration uses them.
 
@@ -28,7 +28,7 @@ Stop the server and back up the entire Structory data directory, your world and 
 
 Replace the JAR, restart, and read migration messages. Existing custom files are preserved where possible. Bundled examples and models are copied when missing; compare your customized files against the updated originals before replacing anything. Check instance counts, recipes, ownership and displays on a test server.
 
-If you used multi-server synchronization, migrate each server to independent local persistence before deployment. Live replication was removed in 26.3. See [Persistence and backups](./persistence.md).
+For database configuration and backups, see [Persistence and backups](./persistence.md).
 
 Use a full restart for JAR upgrades. `/structory reload` is for configuration work, not replacing plugin code.
 

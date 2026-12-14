@@ -71,7 +71,7 @@ Select **one** backend: `yaml`, `sqlite` or `mariadb`. The alias `mysql` selects
 
 When moving to SQL, `import_yaml_on_empty` can copy your existing instances into an empty SQL store. `mirror_yaml` retains a YAML copy after successful SQL writes. Neither setting replaces regular backups.
 
-For connection settings, migration and recovery, read [Persistence and backups](./persistence.md). Each server must use a separate database or prefix. Live multi-server synchronization was removed in 26.3.
+For connection settings, migration and recovery, read [Persistence and backups](./persistence.md). Each server must use a separate database or prefix.
 
 ## Reloading settings
 
