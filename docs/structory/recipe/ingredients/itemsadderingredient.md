@@ -1,6 +1,6 @@
 ---
 sidebar_position: 15
-title: ItemsAdder Ingredient - Premium
+title: ItemsAdder Ingredient
 ---
 
 # ItemsAdder Ingredient - Premium

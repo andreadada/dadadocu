@@ -1,6 +1,6 @@
 ---
 sidebar_position: 6
-title: CoinsEngine Ingredient - Premium
+title: CoinsEngine Ingredient
 ---
 
 # CoinsEngine Ingredient

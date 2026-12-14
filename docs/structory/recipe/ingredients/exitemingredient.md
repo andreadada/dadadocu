@@ -1,6 +1,6 @@
 ---
 sidebar_position: 17
-title: ExecutableItems Ingredient - Premium
+title: ExecutableItems Ingredient
 ---
 
 # ExecutableItems Ingredient - Premium

@@ -1,6 +1,6 @@
 ---
 sidebar_position: 16
-title: EcoItems Ingredient - Premium
+title: EcoItems Ingredient
 ---
 
 # EcoItems Ingredient - Premium

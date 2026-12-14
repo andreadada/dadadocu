@@ -1,6 +1,6 @@
 ---
 sidebar_position: 11
-title: CraftEngine Item Ingredient - Premium
+title: CraftEngine Item Ingredient
 ---
 
 # CraftEngine Item Ingredient - Premium

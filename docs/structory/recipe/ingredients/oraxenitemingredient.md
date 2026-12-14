@@ -1,6 +1,6 @@
 ---
 sidebar_position: 12
-title: Oraxen Item Ingredient - Premium
+title: Oraxen Item Ingredient
 ---
 
 # Oraxen Item Ingredient - Premium

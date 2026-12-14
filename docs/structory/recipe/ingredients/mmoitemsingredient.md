@@ -1,6 +1,6 @@
 ---
 sidebar_position: 14
-title: MMOItems Ingredient - Premium
+title: MMOItems Ingredient
 ---
 
 # MMOItems Ingredient - Premium

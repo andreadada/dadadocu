@@ -1,13 +1,13 @@
 ---
 sidebar_position: 9
-title: Bag Ingredient - Premium
+title: Bag Ingredient
 ---
 
 # Bag Ingredient
 
 The `bag` ingredient requires an ordered block pattern from a structure bag.
 
-This is a premium ingredient.
+Access is subject to the [server licensing policy](../../license.md).
 
 ## Example
 

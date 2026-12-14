@@ -1,6 +1,6 @@
 ---
 sidebar_position: 13
-title: Nexo Item Ingredient - Premium
+title: Nexo Item Ingredient
 ---
 
 # Nexo Item Ingredient - Premium
