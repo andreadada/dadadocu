@@ -4,11 +4,17 @@ title: Java API
 
 # Java API
 
-For plugin developers integrating with Structory. The public entry points are `me.mrbast.structory.api.StructoryAPI` and `StructoryPremiumAPI`. The latter retains its original name for compatibility with the unified distribution.
+Use the Java API to integrate your plugin with Structory.
+
+Structory is closed source. You do not need access to its source repository: compile your addon against the distributed Structory JAR. The API classes are available in the `me.mrbast.structory.api` package.
 
 ## Setup
 
-Compile against the exact Structory JAR you target, using a local Maven/Gradle dependency with provided/compile-only scope. Do not shade Structory or its internals into your addon. No public Maven repository coordinates are assumed here. For Maven, install the exact downloaded JAR into your local repository with coordinates chosen for your own build:
+Download the Structory JAR for the version you want to support. Add it as a `provided` (Maven) or `compileOnly` (Gradle) dependency. Do not bundle the JAR in your addon.
+
+### Maven
+
+Install your downloaded JAR into your local Maven repository:
 
 ```bash
 mvn install:install-file -Dfile=Structory.jar -DgroupId=local.structory -DartifactId=structory -Dversion=local-build -Dpackaging=jar
@@ -23,7 +29,9 @@ mvn install:install-file -Dfile=Structory.jar -DgroupId=local.structory -Dartifa
 </dependency>
 ```
 
-For Gradle, copy the JAR into your project's `libs` directory and declare:
+### Gradle
+
+Copy the JAR into your project's `libs` directory:
 
 ```groovy title="build.gradle"
 dependencies {
@@ -31,7 +39,9 @@ dependencies {
 }
 ```
 
-These are local dependency examples, not official published coordinates. Use distinct local versions for distinct target JARs. Your addon also needs the server API as a compile-only dependency.
+The Maven coordinates above are local examples, not a public Maven repository. Use a distinct version for each target JAR. Add your Minecraft server API as a compile-only dependency too.
+
+### Plugin dependency
 
 ```yaml title="plugin.yml"
 name: MyStructoryAddon
@@ -67,7 +77,7 @@ Collection snapshots do not imply deep immutability of the contained objects. Av
 
 ## Events and addon lifecycle
 
-Register methods annotated with `@StructureEventHandler` using `StructoryAPI.subscribe(listener)`. Unsubscribe the same object during addon disable. For managed integration lifecycles, implement `StructoryAddon` and use `registerAddon(addon)` / `unregisterAddon(id)`. Use the exact annotations and addon interface shipped in your target JAR.
+Register methods annotated with `@StructureEventHandler` using `StructoryAPI.subscribe(listener)`. Unsubscribe the same object during addon disable. For managed integration lifecycles, implement `StructoryAddon` and use `registerAddon(addon)` / `unregisterAddon(id)`. Import the annotation and addon interface from your target JAR using your IDE.
 
 | Method | Purpose |
 |---|---|
@@ -91,7 +101,7 @@ boolean folia = StructoryAPI.isFolia();
 var scheduler = StructoryAPI.schedulerSnapshot();
 ```
 
-The entitlement can change at runtime. Check before new restricted work and suspend recurring advanced operations without destroying saved data. Do not cache it permanently or use an addon to bypass the restriction. Finish already-accepted transactions safely.
+The entitlement can change at runtime. Check before new restricted work and suspend recurring advanced operations without destroying saved data. Do not cache the result permanently. Finish already-accepted transactions safely.
 
 Use the owning entity/region scheduler for world, entity and inventory access on Folia; use appropriate main-thread scheduling on traditional Bukkit servers. Read-only diagnostics do not grant permission to access world state from arbitrary threads.
 
@@ -122,8 +132,6 @@ StructoryAPI.instance(instanceUuid).ifPresent(instance -> {
 
 Invoke from the appropriate owning region. A template maps the signal to a local state using [states](./options/states.md). `currentState(instance)` reads its current state.
 
-## Advanced extension points
+## Compatibility
 
-The implementation also exposes generator output and resource input registries (`GeneratorOutputRegistry`, `ResourceInputRegistry`). Their factories parse DadaConfig sections and return optional output strategies or item predicates. These are lower-level extension points; do not assume the same stability as the public facades. Inspect the exact target artifact before integrating.
-
-Test reload, disable, privacy, missing dependencies and entitlement transitions on each server platform you support.
+Test against the Structory and Minecraft versions your addon supports. Use the documented API methods rather than internal classes, which may change between releases.
