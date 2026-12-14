@@ -1,56 +1,49 @@
 ---
-sidebar_position: 1
 title: Structory
 ---
 
 # Structory
 
-Structory is a Minecraft plugin for building interactive multi-block structures. A player assembles a shape in the world, activates its check block and gets a working altar, forge, generator or crafting station.
+Build interactive multiblock machines, altars, generators and crafting stations on your Minecraft server. Define the shape, choose its behavior, and let players activate it in the world. No Java development is required.
 
-Structures and recipes are defined with YAML, so you don't need to write Java to make your own.
+:::info Structory 26.3
+The Premium distribution becomes the unified Structory plugin. All features are free for servers with up to 20 players online at the same time and remain available if the licensing service is unavailable. Larger servers need a valid license when verification is available. See [licensing](./license.md) for the exact behavior and [release notes](/structory-changelog) for experimental features and release status.
+:::
 
-## Getting started
+## Start here
 
-1. [Install Structory](./installation.md) and start your server once.
-2. [Create a simple structure](./create-a-structure.md), or use the [layout wizard](./commands/commands.md#structure-layout-wizard) to capture a real build.
-3. Add [options](./options/overview.md) such as crafting, effects or privacy.
-4. Test in-game, then inspect your structure with [Admin Tools](./admin-gui.md).
+| I want to… | Go to |
+|---|---|
+| Install or update the plugin | [Installation](./installation.md) |
+| Create my first altar | [First structure](./create-a-structure.md) |
+| Create a crafting recipe | [Recipes](./recipe/recipe.md) |
+| Build a generator or machine | [Generators and resources](./generators.md) |
+| Edit structures in-game | [Admin editor](./admin-gui.md) |
+| Fix a problem | [Troubleshooting](./troubleshooting.md) |
+| Integrate my own plugin | [Java API](./developer-api.md) |
 
-You can mix custom crafting slots, a recipe picker, item/economy integrations, particle effects, privacy and rebuild behavior in the same structure.
+## How it fits together
 
-## Free and Premium
-
-The Free edition focuses on structure-based crafting. Premium adds advanced systems such as the in-game editor, crates, animated BlockDisplays, storage/bag options, ownership controls, custom integrations and extended administration tools.
-
-In 26.2, Premium also includes [configurable particle geometry](./options/particle/configuration.md), [structure states](./options/states.md), [YAML/SQLite/MariaDB instance persistence](./persistence.md), and improved editor history, preview and diagnostics.
-
-Optional plugin integrations are detected at startup. If you don't use third-party item providers, a log reporting zero hooked loaders is normal.
-
-## File locations
+A **template** defines a layout and its options. When a player builds that layout and activates its check block, Structory creates an **instance**. Recipes define requirements and rewards; options add behaviors such as storage, production, privacy and visual effects.
 
 ```text
 plugins/Structory/
-  config.yml
-  messages.yml
-  gui.yml
-  structures/
-  recipes/
-  customitem/
-  instances/
-  blockdisplay/
+  config.yml          Server settings and license
+  messages.yml        Messages
+  gui.yml             Menus
+  structures/         Layouts and behavior
+  recipes/            Ingredients and rewards
+  customitem/         Saved items
+  instances/          Default YAML instance data
+  blockdisplay/       JSON visual models
 ```
 
-- `structures/` describes **what a valid build looks like** and what it does.
-- `recipes/` controls ingredients, crafting listeners and rewards.
-- `instances/` stores placed structures when the YAML persistence backend is selected.
-- `blockdisplay/` holds Premium JSON visual models.
+## Recommended workflow
 
-Use an editor with YAML support and indent with spaces, not tabs.
+1. Install the plugin and start a test server.
+2. Build the first structure or capture a layout using the in-game wizard.
+3. Add one option or recipe at a time.
+4. Run `/structory admin validate` and test as a normal player.
+5. Back up your world and plugin data before deploying changes.
 
-## Useful references
-
-- [Structure format](./structure.md) – layout, keys, levels and orientation
-- [Animations and crafting](./recipe/animations-and-consumption.md)
-- [Block Displays](./options/blockdisplay.md) – files, offsets, animation types and pivot
-- [Troubleshooting](./troubleshooting.md) – quick checks and diagnostic commands
-- [Structory changelog](/structory-changelog) – release highlights
+[Browse working examples](./examples.md) or explore the [option reference](./options/overview.md).

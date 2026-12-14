@@ -1,29 +1,37 @@
 ---
-sidebar_position: 10
 title: Storage
 ---
 
-# Storage (Premium)
+# Storage
 
-The `storage` option creates a named inventory associated with a structure. In the current implementation the supported storage type is `inventory`.
+Named inventories hold items for a placed structure, including generator output. Storage persists locally with the instance.
 
 ```yaml
 options:
   storage:
+    interaction:
+      type: direct
+      storage: output
     containers:
       output:
         type: inventory
         key: output
+        max: 30
 ```
 
-The code currently creates an internal **54-slot Bukkit inventory** for this type. `output` is the logical container key.
+| Field | Meaning |
+|---|---|
+| `containers` | Named storage definitions |
+| `type: inventory` | Internal item inventory |
+| `key` | Logical destination used by other options |
+| `max` | Item capacity limit |
+| `interaction.type: direct` | Direct collection |
+| `interaction.storage` | Container selected for interaction |
 
-## What to expect
+Collection transfers only what fits in the player's inventory; excess remains stored. Storage can also expose a protected output GUI. Respect the instance's privacy rules.
 
-Storage is registered when the structure is created. The current storage implementation does not provide the same complete persistence and recovery guarantees as saved structure instances. Do not use it as the only store for valuable player items without testing your exact workflow.
+For generator output, match the destination key exactly. See [Generators](../generators.md).
 
-Fields like `class: inventory` and `max: 30` found in older example configurations do **not** define inventory type/size in the current parser. Use `type: inventory` and `key`.
-
-For ordinary crafting rewards, an item or command result is generally easier to configure and recover than a temporary inventory.
-
-If a container doesn't appear, check the console for `Invalid storage type` and verify the indentation under `storage.containers`.
+:::caution Recovery
+The inventory transaction journal records transfers, but vanilla player saves are not an ACID database. Ambiguous interrupted transfers require operator review; never replay a reward or edit a pending record on a live server. Back up your world and data together. See [Persistence](../persistence.md).
+:::

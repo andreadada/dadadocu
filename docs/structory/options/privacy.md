@@ -1,92 +1,38 @@
 ---
-sidebar_position: 6
-title: Privacy Option - Premium
+title: Privacy and ownership
 ---
 
-# Privacy Option
+# Privacy and ownership
 
-The `privacy` option controls who can interact with a structure after it is created.
-
-This is a premium feature.
-
-## Basic example
+Privacy controls who can use an instance. Configure a default per structure and manage individual instances in the admin editor.
 
 ```yaml
 options:
   privacy:
-    type: OwnerOnly
+    type: owneronly
 ```
 
-When a player creates the structure, they become the owner.
-
-## Privacy types
-
-| Type | Description |
+| Mode | Access |
 |---|---|
-| `OwnerOnly` | Only the owner can interact with the structure. |
-| `Public` | The structure has an owner but is public. |
-| `AllowAll` | Any player can interact. |
+| `allow` | Everyone; default, also accepts legacy `AllowAll` |
+| `public` | Public interaction; protected events retain owner restrictions |
+| `owneronly` | Owner only |
 
-## Owner-only structure
+## Change an existing instance
 
-```yaml
-options:
-  privacy:
-    type: OwnerOnly
-```
-
-Use this for personal altars, private generators, or player-owned crafting stations.
-
-## Public structure
-
-```yaml
-options:
-  privacy:
-    type: Public
-```
-
-Use this for shared structures that still need an owner.
-
-## Allow everyone
-
-```yaml
-options:
-  privacy:
-    type: AllowAll
-```
-
-Use this for spawn structures, public crafting stations, or server-wide altars.
-
-## Changing privacy with commands
+Open `/structory admin instances`, select the instance, then **Instance Values > Privacy > Type**. Save the draft; reload if needed. For a live change, use:
 
 ```text
-/structory option privacy set <instance-uuid> OwnerOnly
-/structory option privacy set <instance-uuid> Public
-/structory option privacy set <instance-uuid> AllowAll
+/structory option privacy set <instanceUUID> <allow|public|owneronly> [ownerUUID]
 ```
 
-For public structures, you can change the owner:
+Requires `structory.cmd.option.privacy.set`. Existing owners are retained unless explicitly replaced. A player can become the fallback owner if none exists; the console must specify a valid owner UUID when restricting an ownerless instance.
+
+Legacy public owner-transfer commands remain supported:
 
 ```text
-/structory option privacy edit public owner <instance-uuid> <player>
-/structory option privacy edit public owneruuid <instance-uuid> <player-uuid>
+/structory option privacy edit public owner <instanceUUID> <player>
+/structory option privacy edit public owneruuid <instanceUUID> <playerUUID>
 ```
 
-## Finding the instance UUID
-
-Instance data is saved in:
-
-```text
-plugins/Structory/instances/
-```
-
-The file name is usually the structure instance UUID.
-
-## Recommended use
-
-| Use case | Recommended type |
-|---|---|
-| Player-owned crafting station | `OwnerOnly` |
-| Server spawn altar | `AllowAll` |
-| Guild or shared structure | `Public` or `AllowAll` depending on your rules |
-| Reward structure placed by staff | `AllowAll` |
+Use the admin instance browser to find the UUID regardless of persistence backend. Test with both an owner and a visitor. License restrictions do not remove ownership or protection.
