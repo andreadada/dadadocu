@@ -4,7 +4,7 @@ sidebar_position: 4
 
 # Crafting Option
 
-The `crafting` option turns a structure into a crafting station.
+The `crafting` option turns a structure into a crafting station. Physical crafting is the default. See [recipe browsing and inventory crafting](../virtual-crafting.md) for private previews and opt-in alternatives.
 
 Players can place ingredients into physical recipe slots, then trigger a recipe by right-clicking the structure or by another configured listener such as `entity-death`.
 

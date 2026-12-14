@@ -4,6 +4,10 @@ sidebar_position: 8
 
 # Recipe Picker GUI
 
+:::note
+This guide describes the existing physical crafting picker. The 26.3 [recipe browser](../virtual-crafting.md) is a separate, read-only view by default.
+:::
+
 Structory opens the recipe picker when more than one valid recipe can be crafted from the same structure interaction.
 
 You can also force it to open every time with:

@@ -8,7 +8,30 @@ For plugin developers integrating with Structory. The public entry points are `m
 
 ## Setup
 
-Compile against the exact Structory JAR you target, using a local Maven/Gradle dependency with provided/compile-only scope. Do not shade Structory or its internals into your addon. No public Maven repository coordinates are assumed here.
+Compile against the exact Structory JAR you target, using a local Maven/Gradle dependency with provided/compile-only scope. Do not shade Structory or its internals into your addon. No public Maven repository coordinates are assumed here. For Maven, install the exact downloaded JAR into your local repository with coordinates chosen for your own build:
+
+```bash
+mvn install:install-file -Dfile=Structory.jar -DgroupId=local.structory -DartifactId=structory -Dversion=local-build -Dpackaging=jar
+```
+
+```xml title="pom.xml"
+<dependency>
+  <groupId>local.structory</groupId>
+  <artifactId>structory</artifactId>
+  <version>local-build</version>
+  <scope>provided</scope>
+</dependency>
+```
+
+For Gradle, copy the JAR into your project's `libs` directory and declare:
+
+```groovy title="build.gradle"
+dependencies {
+    compileOnly files('libs/Structory.jar')
+}
+```
+
+These are local dependency examples, not official published coordinates. Use distinct local versions for distinct target JARs. Your addon also needs the server API as a compile-only dependency.
 
 ```yaml title="plugin.yml"
 name: MyStructoryAddon
