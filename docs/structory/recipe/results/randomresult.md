@@ -1,13 +1,13 @@
 ---
 sidebar_position: 6
-title: Random Result - Premium
+title: Random Result
 ---
 
 # Random Result
 
 The `random` result chooses one or more possible results based on chances.
 
-This is a premium result.
+Access is subject to the [server licensing policy](../../license.md).
 
 ## Basic example
 

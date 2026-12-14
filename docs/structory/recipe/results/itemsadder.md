@@ -1,9 +1,9 @@
 ---
 sidebar_position: 15
-title: ItemsAdder Result - Premium
+title: ItemsAdder Result
 ---
 
-# ItemsAdder Result - Premium
+# ItemsAdder Result
 
 This result creates a custom item from ItemsAdder.
 

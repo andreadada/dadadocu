@@ -1,13 +1,13 @@
 ---
 sidebar_position: 5
-title: Summon Entity Result - Premium
+title: Summon Entity Result
 ---
 
 # Summon Entity Result
 
 The `summon` result spawns one or more entities when crafting finishes.
 
-This is a premium result.
+Access is subject to the [server licensing policy](../../license.md).
 
 ## Basic example
 

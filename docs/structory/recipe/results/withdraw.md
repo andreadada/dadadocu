@@ -1,6 +1,6 @@
 ---
 sidebar_position: 8
-title: Vault Withdraw Result - Premium
+title: Vault Withdraw Result
 ---
 
 # Vault Withdraw Result

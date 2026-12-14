@@ -1,9 +1,9 @@
 ---
 sidebar_position: 12
-title: Oraxen Item Result - Premium
+title: Oraxen Item Result
 ---
 
-# Oraxen Item Result - Premium
+# Oraxen Item Result
 
 This result creates a custom item from Oraxen.
 

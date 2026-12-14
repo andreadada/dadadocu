@@ -1,9 +1,9 @@
 ---
 sidebar_position: 14
-title: MMOItems Result - Premium
+title: MMOItems Result
 ---
 
-# MMOItems Result - Premium
+# MMOItems Result
 
 This result creates a custom item from MMOItems.
 
