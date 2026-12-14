@@ -3,7 +3,7 @@ sidebar_position: 12
 title: Oraxen Item Ingredient
 ---
 
-# Oraxen Item Ingredient - Premium
+# Oraxen Item Ingredient
 
 This ingredient requires a custom item from Oraxen.
 

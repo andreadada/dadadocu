@@ -15,7 +15,7 @@ const guides = [
   {name: 'Install or update Structory', description: 'Requirements, first launch and safe upgrades', to: '/docs/structory/installation', keywords: 'minecraft paper spigot folia jar setup'},
   {name: 'Free access and licensing', description: '20-player limit, offline operation and keys', to: '/docs/structory/license', keywords: 'premium free online offline dadalicense'},
   {name: 'Build your first structure', description: 'A practical first altar walkthrough', to: '/docs/structory/create-a-structure', keywords: 'yaml layout tutorial check block'},
-  {name: 'Configure recipes', description: 'Ingredients, crafting triggers and results', to: '/docs/structory/recipe/recipe', keywords: 'recipe craft items economy'},
+  {name: 'Configure recipes', description: 'Ingredients, crafting triggers and results', to: '/docs/structory/recipe', keywords: 'recipe craft items economy'},
   {name: 'Build a generator', description: 'Resources, fuel, production and storage', to: '/docs/structory/generators', keywords: 'copper machine output storage fuel'},
   {name: 'Manage your server', description: 'Editor, commands, persistence and troubleshooting', to: '/docs/structory/admin', keywords: 'permissions commands backups admin'},
   {name: 'Integrate with the Java API', description: 'Events, addons, item adapters and states', to: '/docs/structory/developer-api', keywords: 'api java plugin development events'},

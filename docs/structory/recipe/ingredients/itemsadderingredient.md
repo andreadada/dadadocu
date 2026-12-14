@@ -3,7 +3,7 @@ sidebar_position: 15
 title: ItemsAdder Ingredient
 ---
 
-# ItemsAdder Ingredient - Premium
+# ItemsAdder Ingredient
 
 This ingredient requires a custom item from ItemsAdder.
 
