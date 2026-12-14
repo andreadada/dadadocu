@@ -1,13 +1,13 @@
 ---
 sidebar_position: 7
-title: Nearby Entity Ingredient - Premium
+title: Nearby Entity Ingredient
 ---
 
 # Nearby Entity Ingredient
 
 The `entity` ingredient requires one or more entities near the structure.
 
-This is a premium ingredient.
+Access is subject to the [server licensing policy](../../license.md).
 
 ## Basic example
 
@@ -44,6 +44,10 @@ ingredients:
       types:
         - VILLAGER
 ```
+
+## More filters
+
+The `check` section accepts [EntityChecker filters](../../premium/entitychecker.md), including type, display name, health, scoreboard tags and supported custom mob integrations. Use a small range and test consumption explicitly.
 
 ## Recommended use
 

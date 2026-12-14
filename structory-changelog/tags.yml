@@ -1,9 +1,14 @@
 structoryfree:
   label: Free
   permalink: /structoryfree
-  description: Free Structory tag
+  description: Legacy Free releases
 
 structorypremium:
   label: Premium
   permalink: /structorypremium
   description: Free Structory tag
+
+structory:
+  label: Structory
+  permalink: /structory
+  description: Unified Structory releases

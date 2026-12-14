@@ -359,9 +359,9 @@ crafting:
       type: sequential
 ```
 
-## New kinetic item animations (26.2 Premium)
+## Kinetic item animations
 
-Premium adds six animation types for physical recipe-slot items:
+Structory supports six animation types for physical recipe-slot items:
 
 | Type | Visual movement |
 |---|---|

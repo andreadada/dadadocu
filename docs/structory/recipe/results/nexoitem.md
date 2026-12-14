@@ -1,9 +1,9 @@
 ---
 sidebar_position: 13
-title: Nexo Item Result - Premium
+title: Nexo Item Result
 ---
 
-# Nexo Item Result - Premium
+# Nexo Item Result
 
 This result creates a custom item from Nexo.
 

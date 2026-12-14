@@ -1,9 +1,9 @@
 ---
 sidebar_position: 16
-title: EcoItems Ingredient - Premium
+title: EcoItems Ingredient
 ---
 
-# EcoItems Ingredient - Premium
+# EcoItems Ingredient
 
 This ingredient requires a custom item from EcoItems.
 

@@ -1,6 +1,6 @@
 ---
 sidebar_position: 9
-title: CoinsEngine Deposit Result - Premium
+title: CoinsEngine Deposit Result
 ---
 
 # CoinsEngine Deposit Result

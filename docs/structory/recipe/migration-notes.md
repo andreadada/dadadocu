@@ -6,6 +6,10 @@ sidebar_position: 10
 
 This page helps administrators update older Structory configurations.
 
+## Upgrade to 26.3
+
+Use the [installation checklist](../installation.md). The unified distribution replaces the legacy Free/Premium split. No license is required for up to 20 players. Live MariaDB replication was removed; see [persistence](../persistence.md). Keep physical crafting and YAML defaults until you have qualified optional modes on a test server.
+
 ## Use `recipe` and `discovers`
 
 Some old examples use `recipe-group` inside the structure crafting option.

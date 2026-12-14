@@ -1,59 +1,50 @@
 ---
-sidebar_position: 13
-title: Structure States
+title: Structure states
 ---
 
-# Structure States (Premium)
+# Structure states
 
-The `states` option lets a structure play different decorations depending on what is happening to it.
-
-A state is an effect, not a separate physical structure or an inventory. It is useful for adding a quiet idle glow, an interaction cue or a crafting animation.
-
-## Example
+States describe what a machine is doing and play visual or audio feedback. In 26.3, map lifecycle and option signals to your own named states.
 
 ```yaml
 options:
   states:
-    idle:
-      type: particle
-      particle: END_ROD
-      amount: 2
-    active:
-      type: sound
-      sound: BLOCK_AMETHYST_BLOCK_CHIME
-      volume: 1
-      pitch: 1
-      hold: 20
-    crafting:
-      type: particle
-      particle: SOUL_FIRE_FLAME
-      amount: 8
-    success:
-      type: sound
-      sound: ENTITY_PLAYER_LEVELUP
-      volume: 1
-      pitch: 1
-      hold: 30
-    disabled:
-      type: sound
-      sound: BLOCK_BEACON_DEACTIVATE
-      volume: 1
-      pitch: 1
+    initial: needs-fuel
+    events:
+      generator-needs-resource:
+        state: needs-fuel
+      generator-running:
+        state: producing
+      generator-full:
+        state: full
+    definitions:
+      needs-fuel:
+        type: particle
+        particle: CLOUD
+        repeat-ticks: 100
+      producing:
+        repeat-ticks: 40
+        effects:
+          smoke:
+            type: particle
+            particle: FLAME
+          hum:
+            type: sound
+            sound: BLOCK_FURNACE_FIRE_CRACKLE
+      full:
+        type: sound
+        sound: BLOCK_NOTE_BLOCK_BASS
 ```
 
-Each entry uses a regular [decoration](./particle/configuration.md), so a state can also be a group of particles and sounds.
-
-## State names
-
-| State | When it is used |
+| Field | Meaning |
 |---|---|
-| `idle` | When the instance is created or loaded, and after temporary states end. |
-| `active` | On player interaction with the structure. |
-| `crafting` | When a valid crafting event begins. |
-| `success` | After a successful recipe result is played. |
-| `error` | Available for addon/explicit transitions; not every failed recipe triggers it automatically. |
-| `disabled` | When the structure is broken. |
+| `initial` | Starting state |
+| `events` | Signal-to-state mappings |
+| `definitions` | Named decorations or effect groups |
+| `repeat-ticks` | Optional repeating effect interval |
+| `hold` / `return-to` | Temporary duration and destination |
+| `reenter` | Allow the state to play again on repeated signals |
 
-`hold` is in server ticks. For temporary states it controls how long before Structory returns to `idle`. The standard hold for `active`, `success` and `error` is 20 ticks; set it explicitly to change the time.
+Common signals include `idle`, `active`, `crafting`, `success`, `disabled`, `generator-running`, `generator-needs-resource`, `generator-full`, `generator-error`, `resource-fuel-added`, `resource-fuel-full` and `storage-collected`. Named resource signals depend on the resource key. An idle effect does not repeat unless configured to do so.
 
-If you want a **continuous** ambient effect, use a scheduled particle decoration under `options.particle`. An `idle` state by itself plays its decoration on transition; it does not automatically schedule particles forever.
+See [Particle and sound configuration](./particle/configuration.md) for decoration fields, and the [Java API](../developer-api.md) for addon-defined signals.

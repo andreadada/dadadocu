@@ -1,13 +1,13 @@
 ---
 sidebar_position: 10
-title: Unordered Bag Ingredient - Premium
+title: Unordered Bag Ingredient
 ---
 
 # Unordered Bag Ingredient
 
 The `unorderedbag` ingredient requires block ingredients from a bag without strict order.
 
-This is a premium ingredient.
+Access is subject to the [server licensing policy](../../license.md).
 
 ## Example
 

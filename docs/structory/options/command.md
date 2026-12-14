@@ -1,13 +1,13 @@
 ---
 sidebar_position: 5
-title: Command Option - Premium
+title: Command Option
 ---
 
 # Command Option
 
 The `command` option runs commands when a structure is created.
 
-This is a premium feature.
+Access is subject to the [server licensing policy](../license.md).
 
 ## Basic example
 

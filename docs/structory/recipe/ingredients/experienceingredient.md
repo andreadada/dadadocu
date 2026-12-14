@@ -1,13 +1,13 @@
 ---
 sidebar_position: 4
-title: Experience Ingredient - Premium
+title: Experience Ingredient
 ---
 
 # Experience Ingredient
 
 The `experience` ingredient requires player experience.
 
-This is a premium ingredient.
+Access is subject to the [server licensing policy](../../license.md).
 
 ## Require levels
 

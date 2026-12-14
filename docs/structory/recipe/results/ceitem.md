@@ -1,9 +1,9 @@
 ---
 sidebar_position: 11
-title: CraftEngine Item Result - Premium
+title: CraftEngine Item Result
 ---
 
-# CraftEngine Item Result - Premium
+# CraftEngine Item Result
 
 This result creates a custom item from CraftEngine.
 

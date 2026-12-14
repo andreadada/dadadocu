@@ -1,55 +1,129 @@
 ---
-sidebar_position: 12
-title: Developer API
+title: Java API
 ---
 
-# Developer API (26.2 Premium)
+# Java API
 
-Structory exposes a public API for addons that need to inspect structures, subscribe to structure events or provide custom item integrations. Use the public facades rather than reaching into the internal managers.
+For plugin developers integrating with Structory. The public entry points are `me.mrbast.structory.api.StructoryAPI` and `StructoryPremiumAPI`. The latter retains its original name for compatibility with the unified distribution.
 
-## Structure access
+## Setup
+
+Compile against the exact Structory JAR you target, using a local Maven/Gradle dependency with provided/compile-only scope. Do not shade Structory or its internals into your addon. No public Maven repository coordinates are assumed here. For Maven, install the exact downloaded JAR into your local repository with coordinates chosen for your own build:
+
+```bash
+mvn install:install-file -Dfile=Structory.jar -DgroupId=local.structory -DartifactId=structory -Dversion=local-build -Dpackaging=jar
+```
+
+```xml title="pom.xml"
+<dependency>
+  <groupId>local.structory</groupId>
+  <artifactId>structory</artifactId>
+  <version>local-build</version>
+  <scope>provided</scope>
+</dependency>
+```
+
+For Gradle, copy the JAR into your project's `libs` directory and declare:
+
+```groovy title="build.gradle"
+dependencies {
+    compileOnly files('libs/Structory.jar')
+}
+```
+
+These are local dependency examples, not official published coordinates. Use distinct local versions for distinct target JARs. Your addon also needs the server API as a compile-only dependency.
+
+```yaml title="plugin.yml"
+name: MyStructoryAddon
+main: example.MyStructoryAddon
+version: 1.0.0
+depend: [Structory]
+```
+
+Use `softdepend: [Structory]` instead for optional integrations and check that the plugin is installed and enabled before loading integration classes.
+
+## Read structures and instances
 
 ```java
 import me.mrbast.structory.api.StructoryAPI;
+import java.util.UUID;
 
-// Call after Structory has enabled.
-var structures = StructoryAPI.structures();
-var instances = StructoryAPI.instances();
-var current = StructoryAPI.instance(instanceUuid); // Optional<StructureInstance>
+// After Structory enables:
+var templates = StructoryAPI.structures();
+var placed = StructoryAPI.instances();
+var template = StructoryAPI.structure("copper_generator");
+var instance = StructoryAPI.instance(UUID.fromString(instanceId));
 ```
 
-`StructoryAPI.structure(String)` and `StructoryAPI.structure(NamespacedKey)` provide template lookups. `StructoryAPI.instance(UUID)` looks up a placed structure. Collection results are read-only snapshots.
+| Method | Return |
+|---|---|
+| `structures()` | Read-only collection snapshot of templates |
+| `structure(String)`, `structure(NamespacedKey)` | Optional template |
+| `instances()` | Read-only collection snapshot of placed instances |
+| `instance(UUID)` | Optional placed instance |
+| `plugin()` | Bound Structory plugin |
+
+Collection snapshots do not imply deep immutability of the contained objects. Avoid mutating internal managers or holding instance references across reloads.
 
 ## Events and addon lifecycle
 
-The core facade provides:
+Register methods annotated with `@StructureEventHandler` using `StructoryAPI.subscribe(listener)`. Unsubscribe the same object during addon disable. For managed integration lifecycles, implement `StructoryAddon` and use `registerAddon(addon)` / `unregisterAddon(id)`. Use the exact annotations and addon interface shipped in your target JAR.
 
-- `StructoryAPI.subscribe(listener)` and `unsubscribe(listener)` for event handlers annotated with `@StructureEventHandler`.
-- `StructoryAPI.registerAddon(addon)` and `unregisterAddon(id)` for managed addon lifecycles.
-- `StructoryAPI.callEvent(event)` for dispatching structure events.
-- `StructoryAPI.addons()` and `addonIds()` for registered addons.
+| Method | Purpose |
+|---|---|
+| `subscribe(Object)` / `unsubscribe(Object)` | Listener lifecycle |
+| `registerAddon(StructoryAddon)` | Register managed addon |
+| `unregisterAddon(String)` | Unregister by ID |
+| `addon(String)`, `addons()`, `addonIds()` | Query registered addons |
+| `callEvent(StructureEvent)` | Dispatch a Structory event |
 
-Prefer managed addon registration when you need a clean shutdown. Don't register listeners before Structory has enabled.
+Representative event types include `AltarCreateEvent`, `PlayerInteractStructureEvent`, `PlayerCraftStructureEvent`, `PlayerPreBreakStructureEvent` and `PlayerBreakStructureEvent` in the Structory event package. This is Structory's event bus, not Bukkit's default listener registration. Do not call internal bind/shutdown lifecycle methods.
 
-## Premium item adapters
-
-The Premium facade provides:
+## Entitlement and Folia
 
 ```java
 import me.mrbast.structory.api.StructoryPremiumAPI;
 
-var capabilities = StructoryPremiumAPI.dependencyCapabilities();
-var loaders = StructoryPremiumAPI.dependencyLoaderIds();
-var scheduler = StructoryPremiumAPI.schedulerSnapshot();
-boolean folia = StructoryPremiumAPI.isFolia();
+if (!StructoryPremiumAPI.premiumFeaturesAvailable()) {
+    return; // Do not admit new restricted addon work.
+}
+boolean folia = StructoryAPI.isFolia();
+var scheduler = StructoryAPI.schedulerSnapshot();
 ```
 
-Implement `StructoryItemAdapter` to register a third-party item provider with `StructoryPremiumAPI.registerItemAdapter(adapter)`. Adapters need unique IDs; unregister with `unregisterItemAdapter(id)` when your addon is disabled.
+The entitlement can change at runtime. Check before new restricted work and suspend recurring advanced operations without destroying saved data. Do not cache it permanently or use an addon to bypass the restriction. Finish already-accepted transactions safely.
 
-`dependencyCapabilities()` reports which optional plugin integrations are **currently available**, not whether you should install them. `schedulerSnapshot()` is read-only diagnostic information.
+Use the owning entity/region scheduler for world, entity and inventory access on Folia; use appropriate main-thread scheduling on traditional Bukkit servers. Read-only diagnostics do not grant permission to access world state from arbitrary threads.
 
-## Scheduler safety
+## Item integrations
 
-Do not mutate entities, chunks or inventories on arbitrary async threads. On Folia, entity and region ownership matters; use the appropriate scheduler rather than assuming Bukkit's global scheduler is always safe.
+Implement `StructoryItemAdapter` to integrate a custom item provider.
 
-For implementation details and current API contracts, refer to the `StructoryAPI` and `StructoryPremiumAPI` source in the Premium repository.
+| Adapter method | Contract |
+|---|---|
+| `id()` | Stable, unique ID (defaults to class name) |
+| `getDeterministicItem(ItemStack)` | Return matching deterministic item or null for unsupported items |
+| `hook(Structory)` | Register parser aliases or other hooks |
+| `unhook(Structory)` | Clean up resources on removal |
+
+Register with `StructoryPremiumAPI.registerItemAdapter(adapter)`, remove with `unregisterItemAdapter(id)`, and inspect `externalItemAdapters()`, `dependencyCapabilities()` and `dependencyLoaderIds()`. Duplicate IDs are rejected; use a unique lowercase identifier.
+
+## State signals
+
+```java
+StructoryPremiumAPI.registerStates("my-addon-ready");
+
+StructoryAPI.instance(instanceUuid).ifPresent(instance -> {
+    if (StructoryPremiumAPI.premiumFeaturesAvailable()) {
+        StructoryPremiumAPI.signalState(instance, "my-addon-ready");
+    }
+});
+```
+
+Invoke from the appropriate owning region. A template maps the signal to a local state using [states](./options/states.md). `currentState(instance)` reads its current state.
+
+## Advanced extension points
+
+The implementation also exposes generator output and resource input registries (`GeneratorOutputRegistry`, `ResourceInputRegistry`). Their factories parse DadaConfig sections and return optional output strategies or item predicates. These are lower-level extension points; do not assume the same stability as the public facades. Inspect the exact target artifact before integrating.
+
+Test reload, disable, privacy, missing dependencies and entitlement transitions on each server platform you support.

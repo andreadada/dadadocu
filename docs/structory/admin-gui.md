@@ -3,9 +3,9 @@ sidebar_position: 8
 title: Admin Tools and Editor
 ---
 
-# Admin Tools and Editor (Premium)
+# Admin Tools and Editor
 
-Structory 26.2 includes an in-game editor, structure/recipe browsers and tools for checking problems before players run into them.
+Structory includes an in-game editor, structure/recipe browsers and tools for checking problems before players run into them.
 
 ## Where to start
 
@@ -31,6 +31,10 @@ You can also open it with `/structory editor`.
 
 The editor separates structure options, recipe ingredients/results/listeners and individual instance values. Changes to an *instance* are not necessarily changes to the structure template used for future instances.
 
+## Layout grid and option editors
+
+26.3 adds a top-down layered layout grid. Navigate vertical layers, pan the two horizontal axes, search the material palette, pick existing blocks and erase cells. Left/right clicks move by one block; shift clicks move a larger step. Use typed field controls and nested named collections to configure options. Validate and test saved drafts before making them available to players.
+
 ## Working safely in the editor
 
 A useful editing sequence:
@@ -54,6 +58,7 @@ The value editors provide typed controls for supported settings and a more gener
 | `/structory admin debug <instance-uuid>` | Highlights a live instance to help diagnose layout problems. |
 | `/structory admin debug stop` | Stops the visual debugger. |
 | `/structory performance` | Shows scheduler/performance diagnostics. |
+| `/structory license` | Shows entitlement and verification status. |
 
 A preview is not a placed or saved structure; it is a visualization for the admin. This is a convenient way to inspect rotations without rebuilding your altar.
 
@@ -76,7 +81,7 @@ Relevant permission nodes:
 - `structory.cmd.admin.structures`, `structory.cmd.admin.recipes`, `structory.cmd.admin.instances`, `structory.cmd.admin.guis`
 - `structory.cmd.admin.validate`, `structory.cmd.admin.fix`
 - `structory.cmd.admin.history`, `structory.cmd.admin.visualize`
-- `structory.cmd.admin.performance` and `structory.cmd.admin.cluster`
+- `structory.cmd.admin.performance` 
 - `structory.cmd.admin.*` for trusted staff
 
 All these commands are intended for operators or staff with specifically assigned permissions. For a full list, see [Commands and Permissions](./commands/commands.md).

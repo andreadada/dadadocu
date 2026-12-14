@@ -1,13 +1,13 @@
 ---
 sidebar_position: 8
-title: Killed Entity Ingredient - Premium
+title: Killed Entity Ingredient
 ---
 
 # Killed Entity Ingredient
 
 The `killedentity` ingredient requires that a specific type of entity has just been killed by a player.
 
-This is a premium ingredient.
+Access is subject to the [server licensing policy](../../license.md).
 
 It must be used with the `entity-death` recipe listener. It is not a normal right-click ingredient.
 

@@ -1,9 +1,9 @@
 ---
 sidebar_position: 14
-title: MMOItems Ingredient - Premium
+title: MMOItems Ingredient
 ---
 
-# MMOItems Ingredient - Premium
+# MMOItems Ingredient
 
 This ingredient requires a custom item from MMOItems.
 

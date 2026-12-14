@@ -1,9 +1,9 @@
 ---
 sidebar_position: 11
-title: CraftEngine Item Ingredient - Premium
+title: CraftEngine Item Ingredient
 ---
 
-# CraftEngine Item Ingredient - Premium
+# CraftEngine Item Ingredient
 
 This ingredient requires a custom item from CraftEngine.
 

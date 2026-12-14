@@ -43,7 +43,7 @@ private_altar:
   orientation: false
   options:
     privacy:
-      type: OwnerOnly
+      type: owneronly
     notify:
       actionbar: "<green>This altar belongs to you."
   layout:
@@ -58,9 +58,9 @@ private_altar:
             - "A"
 ```
 
-## Diamond Core Reactor (26.2 Premium)
+## Diamond Core Reactor
 
-A full visual demo is bundled with Premium:
+A full visual demo is bundled with Structory:
 
 ```text
 plugins/Structory/structures/diamond_core_reactor.yml
@@ -91,9 +91,7 @@ The complete `layout` and both particle shapes are in the bundled YAML. See [Blo
 
 ## Copper Generator
 
-The bundled `generator_1.yml` demonstrates a small generator with rebuilding and internal storage. It is a useful reference for the *shape* of `rebuild.build` entries and `storage.containers`.
-
-Don't assume every demo feature is suitable for storing valuable items: see the [Storage limitations](./options/storage.md).
+The bundled `generator_1.yml` demonstrates fuel input, timed copper production, a 30-item output container, state feedback and a BlockDisplay model. See [Generators and resources](./generators.md) for a configurable example and [Storage](./options/storage.md) for recovery considerations.
 
 ## Before adapting an example
 

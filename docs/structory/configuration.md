@@ -5,9 +5,11 @@ title: Main Configuration
 
 # Main Configuration
 
-The main settings live in `plugins/Structory/config.yml`. The **config schema version** is separate from the plugin release: Structory Premium **26.2** currently bundles `version: 1.6.0`. Don't replace that with `26.2` yourself.
+The main settings live in `plugins/Structory/config.yml`. The **config schema version** is separate from the plugin release: Structory 26.3 currently bundles `version: 1.6.0`. Do not change it manually to the plugin release number.
 
 ## Default essentials
+
+For the optional license key, see [Free access and licensing](./license.md).
 
 ```yaml
 version: 1.6.0
@@ -40,9 +42,9 @@ structures:
 
 `gui-items.recipe_default` controls the fallback item shown when a recipe has no custom `item-display`.
 
-## Persistence (Premium 26.2)
+## Persistence
 
-Structure instances are saved using **YAML by default**. You can opt into SQLite or MariaDB:
+Structure instances are saved using **YAML by default**. SQLite and MariaDB are experimental opt-in backends in 26.3:
 
 ```yaml
 persistence:
@@ -69,13 +71,7 @@ Select **one** backend: `yaml`, `sqlite` or `mariadb`. The alias `mysql` selects
 
 When moving to SQL, `import_yaml_on_empty` can copy your existing instances into an empty SQL store. `mirror_yaml` retains a YAML copy after successful SQL writes. Neither setting replaces regular backups.
 
-For connection settings, migration steps and optional multi-server sync, read [Persistence and Backups](./persistence.md).
-
-## Live MariaDB synchronization
-
-`persistence.remote_sync` is an **opt-in** feature for nodes sharing the same MariaDB database. It is disabled by default. Don't enable it with SQLite or an old plugin version on another node.
-
-Before using it, give every server a distinct consumer identity and read the [multi-server setup guide](./persistence.md#multiple-servers-with-mariadb).
+For connection settings, migration and recovery, read [Persistence and backups](./persistence.md). Each server must use a separate database or prefix. Live multi-server synchronization was removed in 26.3.
 
 ## Reloading settings
 

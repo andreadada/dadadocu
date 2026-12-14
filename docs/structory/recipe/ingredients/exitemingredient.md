@@ -1,9 +1,9 @@
 ---
 sidebar_position: 17
-title: ExecutableItems Ingredient - Premium
+title: ExecutableItems Ingredient
 ---
 
-# ExecutableItems Ingredient - Premium
+# ExecutableItems Ingredient
 
 This ingredient requires a custom item from ExecutableItems.
 

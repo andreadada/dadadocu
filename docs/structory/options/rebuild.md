@@ -3,7 +3,7 @@ sidebar_position: 11
 title: Rebuild
 ---
 
-# Rebuild (Premium)
+# Rebuild
 
 The `rebuild` option runs a sequence of block builders after a structure is broken. You can place replacement blocks, clear parts of a layout or build a short destruction/reconstruction sequence.
 

@@ -1,6 +1,6 @@
 ---
 sidebar_position: 10
-title: CoinsEngine Withdraw Result - Premium
+title: CoinsEngine Withdraw Result
 ---
 
 # CoinsEngine Withdraw Result

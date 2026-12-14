@@ -26,7 +26,7 @@ options:
 
 `primary` and `secondary` are useful reusable names when referenced by other effects. They are not automatically triggered by every event.
 
-## Particle shapes (26.2)
+## Particle shapes
 
 A particle decoration can draw more than one point:
 
@@ -155,3 +155,7 @@ Other supported decorations include `boxsized` and `flame`; they have their own 
 Start with `amount: 1`, moderate `density` and `period: 2` or higher. The approximate work per draw rises with **amount × density × active instances**. Large scheduled effects running on dozens of altars are much costlier than one-off crafting effects.
 
 For a working combination of a ring, double helix and animated model, use the bundled Diamond Core Reactor example.
+
+## Structure outline in 26.3
+
+`STRUCTURE_OUTLINE` follows directional block voxel shapes, including partial blocks, and removes internal or flat edges. Equivalent shapes share precompiled geometry; rendering still has a cost, so use sensible density and scheduling.

@@ -3,9 +3,9 @@ sidebar_position: 10
 title: Persistence and Backups
 ---
 
-# Persistence and Backups (Premium 26.2)
+# Persistence and Backups
 
-Structory keeps track of each structure built by players: its UUID, world, position and configuration state. The default backend is **YAML**, just like earlier versions. SQL is optional.
+Structory keeps track of each structure built by players: its UUID, world, position and configuration state. The default backend is **YAML**, just like earlier versions. SQL is experimental and opt-in in 26.3; use YAML for the default production workflow.
 
 All settings below go in `plugins/Structory/config.yml`.
 
@@ -67,37 +67,18 @@ Automatic import happens **only when the SQL store is empty**. Don't repeatedly 
 
 ## Multiple servers with MariaDB
 
-Live instance propagation is an advanced option and uses **MariaDB only**. All nodes must use compatible Structory builds and the same MariaDB database.
+Live cross-server replication was removed in 26.3. Give every Minecraft server its own database or table prefix. Never share instance tables between concurrently running servers. Back up the existing database and each world before migrating from a 26.2 cluster. Reconcile ownership and instance data offline before starting independent servers.
 
-```yaml
-persistence:
-  backend: mariadb
-  remote_sync:
-    enabled: true
-    poll_interval_ticks: 20
-    batch_size: 100
-    consumer_id: ""
-    lease_duration_ms: 30000
-    warn_lag_entries: 5000
-    compaction:
-      enabled: true
-      interval_ms: 60000
-      retain_entries: 1000
-      stale_consumer_timeout_ms: 86400000
-```
+## Interrupted inventory operations
 
-Each server needs a **unique, stable consumer identity**. With an empty `consumer_id`, Structory creates/uses a local identity in `remote-sync-node-id.txt`. Do not copy that file unchanged to another server.
+Storage collection, virtual/auto crafting and resource operations use transaction records to detect ambiguous interrupted changes. Matching recovered snapshots can be classified without replaying rewards. Mixed states or malformed pending records require operator review; keep the server offline, back up player and Structory data, compare actual balances and inventories with the pending record, reconcile once and archive the reviewed transaction using the matching release's recovery tooling. Do not delete the journal to force the operation through.
 
-The service uses a change journal and leases to coordinate updates. `poll_interval_ticks` sets the polling frequency; `batch_size` limits each batch. The compaction settings clean up old journal history without discarding the necessary window for active consumers.
-
-Use `/structory cluster` for cluster diagnostics. Before recovering or removing a stale consumer, confirm that its original server is offline. Don't run two servers using the same consumer ID.
-
-:::caution
-Live synchronization is not a substitute for a shared world, coordinated chunk ownership, or backups. Test multi-server changes in a staging environment before enabling them in production.
+:::warning
+A journal does not make Minecraft player data ACID or guarantee exactly-once behavior on power loss. Test restore procedures and keep consistent world, plugin and database backups.
 :::
 
 ## Upgrade safety
 
-26.2 includes versioned migrations for `config.yml`, `gui.yml` and `messages.yml`. They preserve existing values where possible and create migration backups when changes are needed.
+Structory includes versioned migrations for `config.yml`, `gui.yml` and `messages.yml`. They preserve existing values where possible and create migration backups when changes are needed.
 
 Don't edit `schema-versions.yml` manually. If startup fails during an upgrade, stop the server, read the specific error and restore the backup rather than repeatedly reloading.

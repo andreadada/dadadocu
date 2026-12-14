@@ -1,9 +1,9 @@
 ---
 sidebar_position: 16
-title: EcoItems Result - Premium
+title: EcoItems Result
 ---
 
-# EcoItems Result - Premium
+# EcoItems Result
 
 This result creates a custom item from EcoItems.
 

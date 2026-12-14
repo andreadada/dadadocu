@@ -1,6 +1,6 @@
 ---
 sidebar_position: 4
-title: Command Result - Premium
+title: Command Result
 ---
 
 # Command Result
@@ -13,7 +13,7 @@ Aliases:
 command, commands, cmd
 ```
 
-This is a premium result.
+Access is subject to the [server licensing policy](../../license.md).
 
 ## Console command example
 

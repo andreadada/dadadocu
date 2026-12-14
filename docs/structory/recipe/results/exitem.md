@@ -1,9 +1,9 @@
 ---
 sidebar_position: 17
-title: ExecutableItems Result - Premium
+title: ExecutableItems Result
 ---
 
-# ExecutableItems Result - Premium
+# ExecutableItems Result
 
 This result creates a custom item from ExecutableItems.
 

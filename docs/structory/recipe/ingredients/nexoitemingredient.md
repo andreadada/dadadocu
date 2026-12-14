@@ -1,9 +1,9 @@
 ---
 sidebar_position: 13
-title: Nexo Item Ingredient - Premium
+title: Nexo Item Ingredient
 ---
 
-# Nexo Item Ingredient - Premium
+# Nexo Item Ingredient
 
 This ingredient requires a custom item from Nexo.
 
