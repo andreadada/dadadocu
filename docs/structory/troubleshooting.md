@@ -55,6 +55,8 @@ options:
 
 Custom items also require the corresponding dependency plugin to be installed and enabled. `Hooked to 0 item loaders` is **not an error** when you use only vanilla items.
 
+For legacy Nether Star crafting, use actual Wither Skeleton skulls (not regular skeleton skulls), all three physical slots and the configured XP requirement. On a disposable test server, `/structory test full` exercises live slots and crafting consumption. It does not replace checking a player's actual XP debit and custom recipe rewards. See [Runtime self-tests](./runtime-self-tests.md).
+
 ## Saved item or recipe icon is missing
 
 Check `plugins/Structory/customitem/`, the saved item key, and the recipe's `item-display`. Use `/structory admin recipes` to inspect registered recipes.
@@ -92,6 +94,8 @@ On Windows use the current `scripts/build-release.ps1`. It searches for an insta
 /structory admin fix
 /structory admin debug <instance-uuid>
 /structory performance
+/structory features
+/structory test
 /structory license
 ```
 

@@ -145,7 +145,7 @@ animation:
     amount: 4
 ```
 
-Removes the visible item and draws a particle path toward the center.
+Consumes/removes the visible item at the start of its own animation, then draws a particle path from the slot toward the center. With `sequential`, the next ingredient starts only after the previous animation completes; the items do not wait until their particles reach the center.
 
 Use it when you want a clean visual trail instead of physically moving the item.
 

@@ -12,6 +12,10 @@ Most Structory commands are for administrators and require OP or the relevant pe
 | Command | Permission |
 |---|---|
 | `/structory preview` | `structory.cmd.preview` |
+| `/structory features` | `structory.cmd.features` |
+| `/structory test` | `structory.cmd.test` |
+| `/structory test full` | `structory.cmd.test` |
+| `/structory test exit` | `structory.cmd.test` |
 | `/structory reload` | `structory.cmd.reload` |
 | `/structory item save <name>` | `structory.cmd.item.save` |
 | `/structory item get <name>` | `structory.cmd.item.get` |
@@ -19,6 +23,10 @@ Most Structory commands are for administrators and require OP or the relevant pe
 | `/structory item delete <name>` | `structory.cmd.item.delete` |
 
 `item save` stores the item you're holding in `plugins/Structory/customitem/`. Use that saved key in a recipe or result.
+
+## Runtime diagnostics
+
+`/structory features` reports capabilities and version-specific fallbacks. `/structory test` runs read-only checks; `/structory test full` additionally exercises physical fixtures in a disposable world. Full and exit modes require an in-game player. See [Runtime self-tests](../runtime-self-tests.md) for permissions, limitations and the Folia setup.
 
 ## Structure layout wizard
 

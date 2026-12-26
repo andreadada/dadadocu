@@ -128,6 +128,7 @@ const sidebars = {
             "structory/placeholders",
             "structory/persistence",
             "structory/recipe/migration-notes",
+            "structory/runtime-self-tests",
             "structory/troubleshooting"
         ]
     },

@@ -6,8 +6,8 @@ title: Structory
 
 Build interactive multiblock machines, altars, generators and crafting stations on your Minecraft server. Define the shape, choose its behavior, and let players activate it in the world. No Java development is required.
 
-:::info[Structory 26.3]
-The Premium distribution becomes the unified Structory plugin. All features are free for servers with up to 20 players online at the same time and remain available if the licensing service is unavailable. Larger servers need a valid license when verification is available. See [licensing](./license.md) for the exact behavior and [release notes](/structory-changelog) for what's new in 26.3.
+:::info[Structory 26.4]
+Structory is a unified plugin. All features are free for servers with up to 20 players online at the same time and remain available if the licensing service is unavailable. Larger servers need a valid license when verification is available. See [licensing](./license.md) for the exact behavior and [release notes](/structory-changelog) for what's new in 26.4, including legacy compatibility, crafting fixes and runtime self-tests.
 :::
 
 ## Start here
@@ -20,6 +20,7 @@ The Premium distribution becomes the unified Structory plugin. All features are 
 | Build a generator or machine | [Generators and resources](./generators.md) |
 | Edit structures in-game | [Admin editor](./admin-gui.md) |
 | Fix a problem | [Troubleshooting](./troubleshooting.md) |
+| Test my server | [Runtime self-tests](./runtime-self-tests.md) |
 | Integrate my own plugin | [Java API](./developer-api.md) |
 
 ## How it fits together
